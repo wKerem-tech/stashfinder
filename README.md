@@ -4,6 +4,8 @@
 
 Remembers what you saw in every chest, so you can search for an item and be led to it.
 
+![Screenshot](docs/screenshot.png)
+
 ## What it does
 
 - Search every container you have opened: chests, barrels, shulker boxes, hoppers, droppers, dispensers and your ender chest.
