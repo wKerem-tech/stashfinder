@@ -1,5 +1,6 @@
 package io.github.wkeremtech.stashfinder;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
@@ -21,6 +22,7 @@ public abstract class ListScreen extends Screen {
     protected final Screen parent;
     private final boolean searchable;
     private String query = "";
+    private EditBox box;
     private Rows list;
 
     protected ListScreen(Component title, Screen parent, boolean searchable) {
@@ -44,7 +46,7 @@ public abstract class ListScreen extends Screen {
         int top = searchable ? 50 : 30;
         if (searchable) {
             int w = Math.min(240, width - 40);
-            EditBox box = new EditBox(font, (width - w) / 2, 25, w, 18, Component.translatable("stashfinder.search"));
+            box = new EditBox(font, (width - w) / 2, 25, w, 18, Component.translatable("stashfinder.search"));
             box.setHint(Component.translatable("stashfinder.search"));
             box.setMaxLength(64);
             box.setValue(query);
@@ -57,7 +59,7 @@ public abstract class ListScreen extends Screen {
         }
         list = addRenderableWidget(new Rows(minecraft, width, height - top - 34, top));
 
-        List<Button> buttons = new java.util.ArrayList<>(footer());
+        List<Button> buttons = new ArrayList<>(footer());
         buttons.add(Button.builder(Component.translatable("gui.done"), b -> onClose()).build());
         int each = Math.min(110, (width - 20) / buttons.size() - 4);
         int x = (width - buttons.size() * (each + 4) + 4) / 2;
@@ -69,6 +71,12 @@ public abstract class ListScreen extends Screen {
             x += each + 4;
         }
         refresh();
+    }
+
+    /** Puts text into the search field, as if the player had typed it. */
+    protected final void search(String text) {
+        box.setValue(text);
+        setFocused(box);
     }
 
     protected final void refresh() {
@@ -100,14 +108,14 @@ public abstract class ListScreen extends Screen {
         minecraft.setScreen(parent);
     }
 
-    private final class Rows extends ObjectSelectionList<Entry> {
+    private final class Rows extends ObjectSelectionList<Line> {
         Rows(Minecraft mc, int width, int height, int y) {
             super(mc, width, height, y, 28);
         }
 
         void fill(List<Row> rows) {
             double scroll = scrollAmount();
-            replaceEntries(rows.stream().map(Entry::new).toList());
+            replaceEntries(rows.stream().map(Line::new).toList());
             setScrollAmount(scroll);
         }
 
@@ -117,10 +125,10 @@ public abstract class ListScreen extends Screen {
         }
     }
 
-    private final class Entry extends ObjectSelectionList.Entry<Entry> {
+    private final class Line extends ObjectSelectionList.Entry<Line> {
         private final Row row;
 
-        Entry(Row row) {
+        Line(Row row) {
             this.row = row;
         }
 
