@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "stashfinder-test",
+  "version": "1.0.0",
+  "name": "Stashfinder play test",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "io.github.wkeremtech.stashfinder.test.PlayTest"
+    ]
+  },
+  "depends": {
+    "stashfinder": "*"
+  }
+}

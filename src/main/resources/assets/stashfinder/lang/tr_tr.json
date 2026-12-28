@@ -1,0 +1,14 @@
+{
+  "key.category.stashfinder.main": "Stashfinder",
+  "key.stashfinder.open": "Sandıklarda ara",
+  "stashfinder.title": "Nerede bu?",
+  "stashfinder.search": "Eşya, isim veya büyü...",
+  "stashfinder.empty": "Bir şey bulunamadı. Bir sandığı bir kere aç, sonra hep hatırlanır.",
+  "stashfinder.places": "%s yerde",
+  "stashfinder.place": "1 yerde",
+  "stashfinder.nearest": "en yakını %s m",
+  "stashfinder.other": "%s içinde",
+  "stashfinder.ender": "Ender Sandığı",
+  "stashfinder.stop": "Oku kaldır",
+  "stashfinder.count": "%s kutu hatırlanıyor"
+}

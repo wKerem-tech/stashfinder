@@ -1,0 +1,14 @@
+{
+  "key.category.stashfinder.main": "Stashfinder",
+  "key.stashfinder.open": "Search stashes",
+  "stashfinder.title": "Where is it?",
+  "stashfinder.search": "Item, name or enchantment...",
+  "stashfinder.empty": "Nothing found. Open a chest once and it will be remembered.",
+  "stashfinder.places": "%s places",
+  "stashfinder.place": "1 place",
+  "stashfinder.nearest": "nearest %s m",
+  "stashfinder.other": "in %s",
+  "stashfinder.ender": "Ender Chest",
+  "stashfinder.stop": "Clear arrow",
+  "stashfinder.count": "%s containers remembered"
+}
