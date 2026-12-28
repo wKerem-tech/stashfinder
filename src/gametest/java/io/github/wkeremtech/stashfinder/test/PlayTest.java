@@ -19,11 +19,11 @@ public final class PlayTest implements FabricClientGameTest {
             mc.options.simulationDistance().set(5);
         });
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
-            world.getClientWorld().waitForChunksRender();
             context.runOnClient(mc -> {
                 mc.options.menuBackgroundBlurriness().set(5);
                 mc.options.framerateLimit().set(60);
             });
+            world.getClientWorld().waitForChunksRender();
             BlockPos p = context.computeOnClient(mc -> mc.player.blockPosition());
             String at = (p.getX()) + " " + (p.getY()) + " " + (p.getZ() + 2);
             String second = (p.getX() + 1) + " " + (p.getY()) + " " + (p.getZ() + 2);
