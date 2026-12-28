@@ -11,6 +11,11 @@ import net.minecraft.core.BlockPos;
 public final class PlayTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext context) {
+        // The test machine has no graphics card, so keep the world small.
+        context.runOnClient(mc -> {
+            mc.options.renderDistance().set(5);
+            mc.options.simulationDistance().set(5);
+        });
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             world.getClientWorld().waitForChunksRender();
             BlockPos p = context.computeOnClient(mc -> mc.player.blockPosition());

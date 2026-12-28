@@ -47,7 +47,6 @@ public abstract class ListScreen extends Screen {
         if (searchable) {
             int w = Math.min(240, width - 40);
             box = new EditBox(font, (width - w) / 2, 25, w, 18, Component.translatable("stashfinder.search"));
-            box.setHint(Component.translatable("stashfinder.search"));
             box.setMaxLength(64);
             box.setValue(query);
             box.setResponder(text -> {
@@ -87,6 +86,10 @@ public abstract class ListScreen extends Screen {
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
         super.render(g, mouseX, mouseY, delta);
         g.drawCenteredString(font, title, width / 2, 10, 0xFFFFFFFF);
+        // The game hides its own hint while the field is focused, and this one always is.
+        if (box != null && query.isEmpty()) {
+            g.drawString(font, Component.translatable("stashfinder.search"), box.getX() + 5, box.getY() + 5, 0xFF808080);
+        }
         if (list.children().isEmpty()) {
             int w = Math.min(300, width - 40);
             var lines = font.split(emptyText(), w);
